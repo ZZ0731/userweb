@@ -1,0 +1,23 @@
+# Alertmanager：告警通过 Webhook 推送到业务平台。
+# 接收端为标准 Alertmanager Webhook JSON（POST）；若 6002 接口要求其它格式，需中间层转换。
+
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: platform-webhook
+  group_by: ["alertname", "cluster", "consumergroup", "topic", "instance"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: platform-webhook
+    webhook_configs:
+      - url: "http://10.121.62.10:6002/api/alertmanager/alert"
+        send_resolved: true
+        http_config:
+          follow_redirects: true
+          enable_http2: false
+
+inhibit_rules: []
