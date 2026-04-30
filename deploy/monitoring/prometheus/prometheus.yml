@@ -1,0 +1,84 @@
+# Prometheus 主配置：与 Alertmanager 对接、加载 Kafka Lag 规则。
+# 部署时建议路径：/etc/prometheus/prometheus.yml
+
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  scrape_protocols:
+    - OpenMetricsText1.0.0
+    - OpenMetricsText0.0.1
+    - PrometheusText1.0.0
+    - PrometheusText0.0.4
+  evaluation_interval: 15s
+
+runtime:
+  gogc: 75
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - follow_redirects: true
+      enable_http2: true
+      scheme: http
+      timeout: 10s
+      api_version: v2
+      static_configs:
+        - targets:
+            - 127.0.0.1:9093
+
+scrape_configs:
+  - job_name: prometheus
+    honor_timestamps: true
+    track_timestamps_staleness: false
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    scrape_protocols:
+      - OpenMetricsText1.0.0
+      - OpenMetricsText0.0.1
+      - PrometheusText1.0.0
+      - PrometheusText0.0.4
+    always_scrape_classic_histograms: false
+    convert_classic_histograms_to_nhcb: false
+    metrics_path: /metrics
+    scheme: http
+    enable_compression: true
+    metric_name_validation_scheme: utf8
+    metric_name_escaping_scheme: allow-utf-8
+    follow_redirects: true
+    enable_http2: true
+    static_configs:
+      - targets:
+          - localhost:9090
+        labels:
+          app: prometheus
+
+  - job_name: kafka-exporter
+    honor_timestamps: true
+    track_timestamps_staleness: false
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    scrape_protocols:
+      - OpenMetricsText1.0.0
+      - OpenMetricsText0.0.1
+      - PrometheusText1.0.0
+      - PrometheusText0.0.4
+    always_scrape_classic_histograms: false
+    convert_classic_histograms_to_nhcb: false
+    metrics_path: /metrics
+    scheme: http
+    enable_compression: true
+    metric_name_validation_scheme: utf8
+    metric_name_escaping_scheme: allow-utf-8
+    follow_redirects: true
+    enable_http2: true
+    static_configs:
+      - targets:
+          - 10.70.69.168:9308
+        labels:
+          cluster: hnair-kafka
+          instance: kafka-prod
+
+otlp:
+  translation_strategy: UnderscoreEscapingWithSuffixes

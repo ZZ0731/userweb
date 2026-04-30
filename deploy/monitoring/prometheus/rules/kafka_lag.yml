@@ -1,0 +1,22 @@
+# Kafka exporter: 按 consumergroup、topic 汇总 lag，>10000 持续 5 分钟告警。
+# 若 Prometheus 里 instance 不是 kafka-prod，用 Graph 查实际标签后改下方 instance 匹配。
+
+groups:
+  - name: kafka_lag
+    interval: 30s
+    rules:
+      - alert: KafkaConsumerGroupTopicLagHigh
+        expr: |
+          sum by (consumergroup, topic) (
+            kafka_consumergroup_lag{
+              instance="kafka-prod",
+              topic=~".+"
+            }
+          ) > 10000
+        for: 5m
+        labels:
+          severity: warning
+          cluster: hnair-kafka
+        annotations:
+          summary: "Kafka 消费组 topic 总 lag 超过阈值"
+          description: "instance={{ $labels.instance }}, consumergroup={{ $labels.consumergroup }}, topic={{ $labels.topic }}, sum_lag={{ $value }}"
