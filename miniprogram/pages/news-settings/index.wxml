@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="hero card">
+    <view class="hero-title">每日国际新闻推送</view>
+    <view class="hero-desc">选择你关心的新闻类型，授权订阅后，小程序会每天按设定时间推送 Cursor Agent 汇总的国际新闻。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">新闻类型</view>
+    <checkbox-group bindchange="handleCategoryChange">
+      <label class="category" wx:for="{{categories}}" wx:key="id">
+        <checkbox value="{{item.id}}" checked="{{item.checked}}" color="#0b0a3e" />
+        <view class="category-content">
+          <view class="category-name">{{item.name}}</view>
+          <view class="category-desc">{{item.description}}</view>
+        </view>
+      </label>
+    </checkbox-group>
+    <view class="category-actions">
+      <button class="text-button" bindtap="selectAllCategories">全选</button>
+      <button class="text-button" bindtap="clearCategories">清空</button>
+    </view>
+  </view>
+
+  <view class="card row-card">
+    <view>
+      <view class="section-title">每日推送时间</view>
+      <view class="muted">云函数每 10 分钟检查一次，到点后当天只发送一次。</view>
+    </view>
+    <picker mode="time" value="{{pushTime}}" bindchange="handleTimeChange">
+      <view class="time-picker">{{pushTime}}</view>
+    </picker>
+  </view>
+
+  <view class="actions">
+    <button class="primary-button" loading="{{saving}}" bindtap="saveSettings">保存并订阅推送</button>
+    <button class="secondary-button" loading="{{loading}}" bindtap="refreshPreview">刷新今日新闻</button>
+  </view>
+
+  <view class="card">
+    <view class="preview-header">
+      <view>
+        <view class="section-title">今日 Agent 新闻预览</view>
+        <view class="muted">生成时间：{{lastUpdatedText}}</view>
+      </view>
+      <view class="badge">{{selectedNews.length}} 条</view>
+    </view>
+
+    <view wx:if="{{selectedNews.length === 0}}" class="empty">
+      请选择至少一个新闻类型，或等待 Cursor Agent 更新今日新闻。
+    </view>
+
+    <view wx:for="{{selectedNews}}" wx:key="id" class="news-item">
+      <view class="news-type">{{item.typeName}}</view>
+      <view class="news-title">{{item.title}}</view>
+      <view class="news-summary">{{item.summary}}</view>
+      <view class="news-source">{{item.sourceName}} · {{item.publishedAtText}}</view>
+    </view>
+  </view>
+</view>

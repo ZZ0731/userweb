@@ -1,0 +1,9 @@
+{
+  "name": "push-daily-news",
+  "version": "1.0.0",
+  "description": "Scheduled WeChat subscribe message sender for agent-curated international news.",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^3.0.4"
+  }
+}

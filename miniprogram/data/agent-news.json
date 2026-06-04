@@ -1,0 +1,34 @@
+{
+  "date": "2026-06-04",
+  "generatedBy": "cursor-agent",
+  "publishedAt": "2026-06-04T06:00:00Z",
+  "items": [
+    {
+      "id": "world-diplomacy-20260604-001",
+      "type": "world",
+      "title": "联合国召开高级别会议讨论全球冲突降温机制",
+      "summary": "多国代表围绕停火监督、人道援助通道和地区安全保障提出新倡议。",
+      "sourceName": "Agent Briefing",
+      "sourceUrl": "https://news.un.org/",
+      "publishedAt": "2026-06-04T02:30:00Z"
+    },
+    {
+      "id": "business-trade-20260604-001",
+      "type": "business",
+      "title": "主要经济体继续讨论跨境供应链韧性合作",
+      "summary": "会议重点包括关键原材料、港口物流、关税透明度和中小企业出口便利化。",
+      "sourceName": "Agent Briefing",
+      "sourceUrl": "https://www.wto.org/",
+      "publishedAt": "2026-06-04T03:15:00Z"
+    },
+    {
+      "id": "technology-ai-20260604-001",
+      "type": "technology",
+      "title": "多国监管机构更新人工智能安全评估指引",
+      "summary": "新指引强调模型风险分级、数据治理、第三方评测和跨境合规协作。",
+      "sourceName": "Agent Briefing",
+      "sourceUrl": "https://www.oecd.org/",
+      "publishedAt": "2026-06-04T04:00:00Z"
+    }
+  ]
+}

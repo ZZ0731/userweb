@@ -2,6 +2,17 @@
 
 > A Vue.js project
 
+## WeChat Mini Program: Daily International News Push
+
+The mini program implementation lives in `miniprogram/`, with cloud functions in `cloudfunctions/`.
+
+- Users can choose international news categories and a daily push time.
+- `saveNewsPreference` stores each user's push preferences.
+- `pushDailyNews` runs on a timer and sends WeChat subscribe messages with Cursor Agent curated news.
+- Cursor Agent updates `miniprogram/data/agent-news.json`; run `npm run validate:agent-news` after updates.
+
+See `miniprogram/README.md` for deployment details.
+
 ## Build Setup
 
 ``` bash

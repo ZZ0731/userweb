@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/news-settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0b0a3e",
+    "navigationBarTitleText": "国际新闻推送",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
