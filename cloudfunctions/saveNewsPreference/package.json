@@ -1,0 +1,9 @@
+{
+  "name": "save-news-preference",
+  "version": "1.0.0",
+  "description": "Save WeChat mini program daily news push preferences.",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^3.0.4"
+  }
+}
